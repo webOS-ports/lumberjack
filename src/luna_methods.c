@@ -944,7 +944,7 @@ bool listApps_method(LSHandle* lshandle, LSMessage *message, void *ctx) {
   LSError lserror;
   LSErrorInit(&lserror);
   LSMessageRef(message);
-  retVal = LSCall(priv_serviceHandle, "palm://com.palm.applicationManager/listApps", "{}",
+  retVal = LSCall(priv_serviceHandle, "palm://com.webos.service.applicationManager/listApps", "{}",
 		  listApps_handler, message, NULL, &lserror);
   if (!retVal) {
     LSErrorPrint(&lserror, stderr);
