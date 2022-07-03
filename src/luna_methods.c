@@ -421,7 +421,7 @@ void tail_thread_cleanup(void *arg) {
 void *tail_messages(void *ctx) {
   LSError lserror;
   LSErrorInit(&lserror);
-  LSHandle* lshandle = pub_serviceHandle;
+  LSHandle* lshandle = serviceHandle;
   char buffer[MAXBUFLEN];
   char esc_buffer[MAXBUFLEN];
   char command[MAXLINLEN] = "/usr/bin/tail -f /var/log/messages 2>&1";
@@ -553,7 +553,7 @@ void dbus_thread_cleanup(void *arg) {
 void *dbus_capture(void *ctx) {
   LSError lserror;
   LSErrorInit(&lserror);
-  LSHandle* lshandle = pub_serviceHandle;
+  LSHandle* lshandle = serviceHandle;
   char buffer[MAXBUFLEN];
   char esc_buffer[MAXBUFLEN];
   char command[MAXLINLEN] = "/usr/bin/dbus-util --capture 2>&1";
@@ -688,7 +688,7 @@ void ls2_thread_cleanup(void *arg) {
 void *ls2_monitor(void *ctx) {
   LSError lserror;
   LSErrorInit(&lserror);
-  LSHandle* lshandle = pub_serviceHandle;
+  LSHandle* lshandle = serviceHandle;
   char buffer[MAXBUFLEN];
   char esc_buffer[MAXBUFLEN];
   char command[MAXLINLEN] = "/usr/bin/ls-monitor 2>&1";
@@ -944,7 +944,7 @@ bool listApps_method(LSHandle* lshandle, LSMessage *message, void *ctx) {
   LSError lserror;
   LSErrorInit(&lserror);
   LSMessageRef(message);
-  retVal = LSCall(priv_serviceHandle, "palm://com.webos.service.applicationManager/listApps", "{}",
+  retVal = LSCall(serviceHandle, "palm://com.webos.service.applicationManager/listApps", "{}",
 		  listApps_handler, message, NULL, &lserror);
   if (!retVal) {
     LSErrorPrint(&lserror, stderr);
@@ -977,7 +977,7 @@ bool getStats_method(LSHandle* lshandle, LSMessage *message, void *ctx) {
   LSError lserror;
   LSErrorInit(&lserror);
   LSMessageRef(message);
-  retVal = LSCall(priv_serviceHandle, "palm://com.palm.lunastats/getStats", "{\"subscribe\":true}",
+  retVal = LSCall(serviceHandle, "palm://com.palm.lunastats/getStats", "{\"subscribe\":true}",
 		  getStats_handler, message, NULL, &lserror);
   if (!retVal) {
     LSErrorPrint(&lserror, stderr);
@@ -1011,7 +1011,7 @@ LSMethod luna_methods[] = {
   { 0, 0 }
 };
 
-bool register_methods(LSPalmService *serviceHandle, LSError lserror) {
-  return LSPalmServiceRegisterCategory(serviceHandle, "/", luna_methods,
-				       NULL, NULL, NULL, &lserror);
+bool register_methods(LSHandle *serviceHandle, LSError lserror) {
+  return LSRegisterCategory(serviceHandle, "/", luna_methods,
+				NULL, NULL, &lserror);
 }
