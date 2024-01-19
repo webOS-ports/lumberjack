@@ -1,6 +1,7 @@
 {
     "org.webosports.service.lumberjack": [ 
-        "lumberjack-service.operation"
+        "lumberjack-service.operation",
+        "application.operation"
     ]
 }
 
