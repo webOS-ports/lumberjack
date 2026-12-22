@@ -6,7 +6,7 @@
     "permissions": [
     {
         "service":"org.webosports.service.lumberjack",
-        "inbound":["*"],
+        "inbound":["com.webos.lunasend-*"],
         "outbound":["*"]
     }
   ]
